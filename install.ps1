@@ -30,7 +30,7 @@ $icon = if ($prebuilt) { "$exe,0" } else { "$dir\app.ico,0" }
 if (-not $prebuilt) { Copy-Item "$root\rust\icons\app.ico" "$dir\app.ico" -Force }
 
 $user = "$env:USERDOMAIN\$env:USERNAME"
-$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0 -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0 -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew -Priority 4
 Register-ScheduledTask -TaskName 'AirTooth' -Force -Settings $settings `
     -Action (New-ScheduledTaskAction -Execute $exe -WorkingDirectory $dir) `
     -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $user) `

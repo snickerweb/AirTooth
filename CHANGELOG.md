@@ -2,6 +2,11 @@
 
 Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): HAUPT.NEBEN.PATCH.
 
+## 1.1.0 – 2026-12-15
+
+- Bluetooth und AirPlay lassen sich einzeln ein- und ausschalten, auch beide zugleich
+- Höhere Priorität für den AirPlay-Empfänger gegen Aussetzer beim Spielen
+
 ## 1.0.2 – 2026-12-15
 
 - AirPlay: Ton und Video auf dem iPhone laufen synchron

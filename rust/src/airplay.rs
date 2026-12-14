@@ -8,6 +8,8 @@ use windows::{core::{BOOL, PWSTR}, Win32::{
 
 const EXE: &str = "uxplay-windows.exe";
 const NO_WINDOW: u32 = 0x0800_0000;
+/// Über Normal, damit der Ton neben einem Spiel nicht stottert.
+const ABOVE_NORMAL: u32 = 0x0000_8000;
 
 /// Job-Objekt: schließt man es (auch beim Absturz), enden Empfänger und Unterprozesse mit.
 struct Job(HANDLE);
@@ -90,7 +92,7 @@ fn start() -> Result<(Child, Job), Box<dyn std::error::Error>> {
         SetInformationJobObject(job.0, JobObjectExtendedLimitInformation, &info as *const _ as *const _, size_of_val(&info) as u32)?;
         job
     };
-    let child = Command::new(dir.join(EXE)).current_dir(&dir).spawn()?;
+    let child = Command::new(dir.join(EXE)).current_dir(&dir).creation_flags(ABOVE_NORMAL).spawn()?;
     unsafe { AssignProcessToJobObject(job.0, HANDLE(child.as_raw_handle()))? };
     Ok((child, job))
 }

@@ -2,7 +2,7 @@
 
 Ton vom iPhone am Windows-PC hören, per **Bluetooth** oder **AirPlay**. So laufen PC-Spiel und Handy auf demselben Kopfhörer.
 
-AirTooth ist ein kleines Symbol in der Infoleiste (Rust). Per Rechtsklick wählst du Bluetooth oder AirPlay, startest neu oder beendest es.
+AirTooth ist ein kleines Symbol in der Infoleiste (Rust). Per Rechtsklick schaltest du Bluetooth und AirPlay einzeln ein oder aus, startest neu oder beendest es.
 
 ## Fertig herunterladen
 
