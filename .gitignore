@@ -6,5 +6,6 @@
 !/CHANGELOG.md
 !/THIRD-PARTY-NOTICES.md
 !/install.ps1
+!/package.ps1
 !/rust/
 /rust/target/

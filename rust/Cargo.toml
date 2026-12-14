@@ -1,6 +1,6 @@
 [package]
 name = "airtooth"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "Ton vom iPhone am PC, per Bluetooth oder AirPlay"
 license = "MIT"
@@ -17,3 +17,6 @@ windows = { version = "0.101.0", features = ["Devices_Enumeration", "Media_Audio
 [profile.release]
 panic = "abort"
 strip = true
+
+[build-dependencies]
+winresource = "0.1.34"

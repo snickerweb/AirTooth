@@ -2,6 +2,12 @@
 
 Versionen folgen [Semantic Versioning](https://semver.org/lang/de/): HAUPT.NEBEN.PATCH.
 
+## 1.0.1 – 2026-12-15
+
+- Fertiger Download als ZIP, läuft ohne Rust und ohne zusätzliche Laufzeitpakete
+- Die exe hat ein eigenes Symbol und Versionsangaben
+- Der Ordner `airplay` darf direkt neben der exe liegen
+
 ## 1.0.0 – 2026-12-15
 
 Erste veröffentlichte Version.

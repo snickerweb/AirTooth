@@ -80,7 +80,9 @@ fn start() -> Result<(Child, Job), Box<dyn std::error::Error>> {
     // Reste eines früheren Laufs würden den Anschluss blockieren.
     let _ = Command::new("taskkill").args(["/F", "/T", "/IM", EXE]).creation_flags(NO_WINDOW).output();
     if let Err(e) = write_name() { log(&format!("PC-Name nicht eingetragen: {e}")); }
-    let dir = app_dir().join("..").join("airplay");
+    // Im Release-ZIP liegt "airplay" neben der exe, beim Bauen aus dem Quellcode eine Ebene darüber.
+    let beside = app_dir().join("airplay");
+    let dir = if beside.is_dir() { beside } else { app_dir().join("..").join("airplay") };
     let job = unsafe {
         let job = Job(CreateJobObjectW(None, None)?);
         let mut info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();

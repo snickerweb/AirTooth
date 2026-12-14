@@ -4,7 +4,15 @@ Ton vom iPhone am Windows-PC hören, per **Bluetooth** oder **AirPlay**. So lauf
 
 AirTooth ist ein kleines Symbol in der Infoleiste (Rust). Per Rechtsklick wählst du Bluetooth oder AirPlay, startest neu oder beendest es.
 
-## Voraussetzungen
+## Fertig herunterladen
+
+1. Unter [Releases](https://github.com/snickerweb/AirTooth/releases) das ZIP laden und in einen festen Ordner entpacken.
+2. Für AirPlay: `uxplay-windows.zip` in den Unterordner `airplay` entpacken (siehe unten).
+3. Im Ordner `powershell -ExecutionPolicy Bypass -File .\install.ps1` ausführen. Ohne Autostart genügt ein Doppelklick auf `AirTooth.exe`.
+
+Die exe ist nicht signiert, Windows SmartScreen kann deshalb warnen. Rust wird dafür nicht gebraucht.
+
+## Voraussetzungen (Bauen aus dem Quellcode)
 
 - Windows 11 (oder Windows 10 ab Version 2004)
 - [Rust](https://rustup.rs) mit den MSVC-Build-Werkzeugen

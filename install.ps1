@@ -1,22 +1,33 @@
 ﻿# Baut AirTooth, richtet Autostart und Verknüpfung ein und startet es.
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$cargo = (Get-Command cargo -ErrorAction SilentlyContinue).Source
-if (-not $cargo) { $cargo = "$env:USERPROFILE\.cargo\bin\cargo.exe" }
-
-& $cargo build --release --manifest-path "$root\rust\Cargo.toml"
-if ($LASTEXITCODE) { throw 'Bau fehlgeschlagen' }
+# Im Release-ZIP liegt die fertige exe neben dem Skript, sonst wird aus dem Quellcode gebaut.
+$prebuilt = Test-Path "$root\AirTooth.exe"
+if (-not $prebuilt) {
+    $cargo = (Get-Command cargo -ErrorAction SilentlyContinue).Source
+    if (-not $cargo) { $cargo = "$env:USERPROFILE\.cargo\bin\cargo.exe" }
+    Push-Location "$root\rust"
+    try { & $cargo build --release; if ($LASTEXITCODE) { throw 'Bau fehlgeschlagen' } }
+    finally { Pop-Location }
+}
 
 # Laufende Version beenden, sonst ist die Programmdatei gesperrt
 Stop-ScheduledTask 'AirTooth' -ErrorAction SilentlyContinue
 Get-Process AirTooth -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep 2
 
-$dir = "$root\tray"
-$exe = "$dir\AirTooth.exe"
-New-Item -ItemType Directory -Force $dir | Out-Null
-Copy-Item "$root\rust\target\release\AirTooth.exe" $exe -Force
-Copy-Item "$root\rust\icons\app.ico" "$dir\app.ico" -Force
+if ($prebuilt) {
+    $dir = $root
+    $exe = "$dir\AirTooth.exe"
+    Unblock-File $exe
+} else {
+    $dir = "$root\tray"
+    $exe = "$dir\AirTooth.exe"
+    New-Item -ItemType Directory -Force $dir | Out-Null
+    Copy-Item "$root\rust\target\release\AirTooth.exe" $exe -Force
+}
+$icon = if ($prebuilt) { "$exe,0" } else { "$dir\app.ico,0" }
+if (-not $prebuilt) { Copy-Item "$root\rust\icons\app.ico" "$dir\app.ico" -Force }
 
 $user = "$env:USERDOMAIN\$env:USERNAME"
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0 -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -MultipleInstances IgnoreNew
@@ -28,7 +39,7 @@ Register-ScheduledTask -TaskName 'AirTooth' -Force -Settings $settings `
 $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'AirTooth.lnk'))
 $link.TargetPath = $exe
 $link.WorkingDirectory = $dir
-$link.IconLocation = "$dir\app.ico,0"
+$link.IconLocation = $icon
 $link.Save()
 
 if (-not (Test-Path "$root\airplay\uxplay-windows.exe")) {
