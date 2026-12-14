@@ -1,0 +1,10 @@
+# Alles Gebaute, Heruntergeladene und Persoenliche bleibt draussen
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CHANGELOG.md
+!/THIRD-PARTY-NOTICES.md
+!/install.ps1
+!/rust/
+/rust/target/
