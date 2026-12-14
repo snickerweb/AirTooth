@@ -1,6 +1,6 @@
 [package]
 name = "airtooth"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "Ton vom iPhone am PC, per Bluetooth oder AirPlay"
 license = "MIT"

@@ -36,7 +36,8 @@ Das baut das Programm, legt es in `tray\` ab, richtet den Autostart und eine Des
 - Es ist kein Windows-Dienst: Dienste haben weder Symbol noch Ton.
 - AirTooth beendet eine schon laufende `uxplay-windows.exe`, bevor es seine eigene startet, und trägt den PC-Namen in deren `arguments.txt` ein. Liegt eine solche Datei unter `%ProgramData%\uxplay-windows`, kann sie Vorrang haben.
 - Bluetooth: Ein Funkadapter, der gleichzeitig vom iPhone empfängt und an Funkkopfhörer sendet, kann stocken. Dann AirPlay verwenden.
-- Protokoll: `tray\app.log`
+- Lippensynchronität bei AirPlay: Standard ist `-async -al 0.45`. Zum Anpassen eine `airplay.txt` neben die exe legen, mit diesem Inhalt und eigenem Wert. Kommt der Ton nach den Lippen, die Zahl erhöhen, kommt er davor, senken. Danach „Neu starten“. Der Standard wurde mit AirPods am PC ausprobiert.
+- Protokoll: `app.log` neben der exe (beim Bauen aus dem Quellcode `tray\app.log`)
 - Deinstallieren: Aufgabe „AirTooth“ in der Aufgabenplanung löschen, dann den Ordner.
 
 ## Danke

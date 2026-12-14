@@ -60,26 +60,26 @@ fn pc_name() -> String {
     if ok { String::from_utf16_lossy(&buffer[..len as usize]) } else { std::env::var("COMPUTERNAME").unwrap_or_else(|_| "PC".into()) }
 }
 
-/// Trägt den PC-Namen in die Argumente des Empfängers ein, andere Argumente bleiben erhalten.
-fn write_name() -> std::io::Result<()> {
+/// Ton an die Zeitstempel des iPhones koppeln und die Verzögerung melden (Sekunden),
+/// damit das iPhone sein Video passend verzögert. Eigene Werte: airplay.txt neben der exe.
+const DEFAULT_OPTIONS: &str = "-async -al 0.45";
+
+/// Schreibt die Argumente des Empfängers: PC-Name plus Optionen zur Synchronisation.
+fn write_arguments() -> std::io::Result<()> {
     let Some(appdata) = std::env::var_os("APPDATA") else { return Ok(()) };
     let dir = std::path::PathBuf::from(appdata).join("leapbtw").join("uxplay-windows");
-    let file = dir.join("arguments.txt");
-    let old = std::fs::read_to_string(&file).unwrap_or_else(|_| "-n PC -nh".into());
-    let mut args: Vec<String> = old.split_whitespace().map(String::from).collect();
-    match args.iter().position(|a| a == "-n") {
-        Some(i) if i + 1 < args.len() => args[i + 1] = pc_name(),
-        _ => args.extend(["-n".into(), pc_name()]),
-    }
-    if !args.iter().any(|a| a == "-nh") { args.push("-nh".into()); }
+    let options = std::fs::read_to_string(app_dir().join("airplay.txt")).unwrap_or_else(|_| DEFAULT_OPTIONS.into());
+    let options: Vec<&str> = options.split_whitespace().collect();
+    let line = format!("-n {} -nh {}", pc_name(), options.join(" "));
+    log(&format!("AirPlay-Argumente: {line}"));
     std::fs::create_dir_all(&dir)?;
-    std::fs::write(file, args.join(" "))
+    std::fs::write(dir.join("arguments.txt"), line)
 }
 
 fn start() -> Result<(Child, Job), Box<dyn std::error::Error>> {
     // Reste eines früheren Laufs würden den Anschluss blockieren.
     let _ = Command::new("taskkill").args(["/F", "/T", "/IM", EXE]).creation_flags(NO_WINDOW).output();
-    if let Err(e) = write_name() { log(&format!("PC-Name nicht eingetragen: {e}")); }
+    if let Err(e) = write_arguments() { log(&format!("Argumente nicht geschrieben: {e}")); }
     // Im Release-ZIP liegt "airplay" neben der exe, beim Bauen aus dem Quellcode eine Ebene darüber.
     let beside = app_dir().join("airplay");
     let dir = if beside.is_dir() { beside } else { app_dir().join("..").join("airplay") };
